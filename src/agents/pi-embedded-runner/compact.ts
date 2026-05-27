@@ -509,6 +509,7 @@ async function compactEmbeddedPiSessionDirectOnce(
   const authProfileId = resolvedCompactionTarget.authProfileId;
   const earlyAgentIds = resolveSessionAgentIds({
     sessionKey: params.sessionKey,
+    agentId: params.agentId,
     config: params.config,
   });
   const runtimeHarnessPolicy = resolveAgentHarnessPolicy({
@@ -555,11 +556,6 @@ async function compactEmbeddedPiSessionDirectOnce(
         : undefined,
     };
   };
-  const earlyAgentIds = resolveSessionAgentIds({
-    sessionKey: params.sessionKey,
-    agentId: params.agentId,
-    config: params.config,
-  });
   const sessionAgentId = earlyAgentIds.sessionAgentId;
   const agentDir = params.agentDir ?? resolveAgentDir(params.config ?? {}, sessionAgentId);
   await ensureOpenClawModelCatalog(params.config, agentDir, {
