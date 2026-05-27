@@ -303,6 +303,10 @@
       "types": "./dist/plugin-sdk/json-schema-runtime.d.ts",
       "default": "./dist/plugin-sdk/json-schema-runtime.js"
     },
+    "./plugin-sdk/json-unsafe-integers": {
+      "types": "./dist/plugin-sdk/json-unsafe-integers.d.ts",
+      "default": "./dist/plugin-sdk/json-unsafe-integers.js"
+    },
     "./plugin-sdk/reply-runtime": {
       "types": "./dist/plugin-sdk/reply-runtime.d.ts",
       "default": "./dist/plugin-sdk/reply-runtime.js"
@@ -494,6 +498,14 @@
     "./plugin-sdk/agent-core": {
       "types": "./dist/plugin-sdk/agent-core.d.ts",
       "default": "./dist/plugin-sdk/agent-core.js"
+    },
+    "./plugin-sdk/agent-sessions": {
+      "types": "./dist/plugin-sdk/agent-sessions.d.ts",
+      "default": "./dist/plugin-sdk/agent-sessions.js"
+    },
+    "./plugin-sdk/llm": {
+      "types": "./dist/plugin-sdk/llm.d.ts",
+      "default": "./dist/plugin-sdk/llm.js"
     },
     "./plugin-sdk/agent-runtime": {
       "types": "./dist/plugin-sdk/agent-runtime.d.ts",
