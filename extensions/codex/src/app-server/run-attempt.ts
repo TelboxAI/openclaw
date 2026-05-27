@@ -13,6 +13,8 @@ import {
   finalizeHarnessContextEngineTurn,
   formatErrorMessage,
   getBeforeToolCallPolicyDiagnosticState,
+  hasSqliteSessionTranscriptEvents,
+  hasBeforeToolCallPolicy,
   isActiveHarnessContextEngine,
   loadCodexBundleMcpThreadConfig,
   resolveAgentHarnessBeforePromptBuildResult,
