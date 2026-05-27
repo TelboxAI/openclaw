@@ -323,7 +323,14 @@ describe("qa mock openai server", () => {
         stream: true,
         input: [
           makeUserInput(
-            "Block streaming QA check: emit exactly two assistant message blocks in order. First exact marker: `BLOCK_ONE_OK`. Second exact marker: `BLOCK_TWO_OK`.",
+            [
+              "Block streaming QA check: complete this whole sequence in one turn.",
+              "Step 1: send an assistant text block containing only this exact marker: `BLOCK_ONE_OK`.",
+              "That first marker block must be emitted before any tool call.",
+              "Step 2: after the first marker block, use the read tool exactly once on `QA_KICKOFF_TASK.md`.",
+              "Step 3: after that read completes, send a final assistant text block containing only this exact marker: `BLOCK_TWO_OK`.",
+              "Never put both markers in the same assistant text block.",
+            ].join("\n"),
           ),
         ],
       }),
@@ -395,6 +402,29 @@ describe("qa mock openai server", () => {
       ],
     });
     expect(final.output[0]?.content?.[0]?.text).toBe("TOOL_PROGRESS_MARKER_OK");
+  });
+
+  it("plans deterministic tool-progress exec commands from exact command prompts", async () => {
+    const server = await startMockServer();
+    const command =
+      "rg -n 'matrix-progress-@room-@alice:matrix-qa.test-!room:matrix-qa.test.txt' . ; sleep 2";
+    const prompt = `Tool progress QA check: call the exec tool exactly once with this exact command before answering: \`${command}\`. After that exec command completes or fails, reply exactly \`TOOL_PROGRESS_EXEC_OK\`.`;
+
+    const response = await fetch(`${server.baseUrl}/v1/responses`, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        stream: true,
+        input: [makeUserInput(prompt)],
+      }),
+    });
+
+    expect(response.status).toBe(200);
+    const body = await response.text();
+    expect(body).toContain('"name":"exec"');
+    expect(body).toContain(command);
   });
 
   it("honors exact replies after QA kickoff reads without marker wording", async () => {
