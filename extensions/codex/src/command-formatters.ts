@@ -199,6 +199,60 @@ export function formatList(response: JsonValue | undefined, label: string): stri
   ].join("\n");
 }
 
+export function formatSkills(response: JsonValue | undefined): string {
+  const entries = extractArray(response);
+  if (entries.length === 0) {
+    return "Codex skills: none returned.";
+  }
+  return [
+    "Codex skills:",
+    ...entries.slice(0, 25).map((entry) => `- ${formatCodexSkillEntry(entry)}`),
+  ].join("\n");
+}
+
+function formatCodexSkillEntry(entry: JsonValue): string {
+  if (!isJsonObject(entry)) {
+    return formatCodexDisplayText(String(entry));
+  }
+  const metadata = readObject(entry, "metadata") ?? readObject(entry, "frontmatter");
+  const label =
+    readString(entry, "name") ??
+    readString(entry, "title") ??
+    readString(entry, "displayName") ??
+    readString(entry, "display_name") ??
+    readString(entry, "id") ??
+    readString(entry, "slug") ??
+    readString(metadata, "name") ??
+    readString(metadata, "title") ??
+    readString(metadata, "displayName") ??
+    readString(metadata, "display_name") ??
+    readString(metadata, "id") ??
+    readString(metadata, "slug") ??
+    "<unknown>";
+  const description =
+    readString(entry, "description") ??
+    readString(entry, "summary") ??
+    readString(metadata, "description") ??
+    readString(metadata, "summary");
+  const location =
+    readString(entry, "path") ??
+    readString(entry, "source") ??
+    readString(entry, "sourcePath") ??
+    readString(entry, "source_path") ??
+    readString(entry, "directory") ??
+    readString(entry, "dir");
+  return [
+    formatCodexDisplayText(label),
+    description ? ` - ${formatCodexDisplayText(description)}` : "",
+    location ? ` (${formatCodexDisplayText(location)})` : "",
+  ].join("");
+}
+
+function readObject(record: JsonObject | undefined, key: string): JsonObject | undefined {
+  const value = record?.[key];
+  return isJsonObject(value) ? value : undefined;
+}
+
 const CODEX_RESUME_SAFE_THREAD_ID_PATTERN = /^[A-Za-z0-9._:-]+$/;
 
 function formatCodexResumeHint(threadId: string): string {
