@@ -1,0 +1,15 @@
+{
+  "id": "telbox",
+  "activation": {
+    "onStartup": false
+  },
+  "channels": ["telbox"],
+  "channelEnvVars": {
+    "telbox": ["TELBOX_ACCESS_TOKEN", "TELBOX_REFRESH_TOKEN", "TELBOX_OAUTH_CLIENT_ID"]
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

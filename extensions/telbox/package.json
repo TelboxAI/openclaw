@@ -1,0 +1,40 @@
+{
+  "name": "@openclaw/telbox",
+  "version": "2026.5.28",
+  "private": true,
+  "description": "OpenClaw Telbox channel plugin — end-to-end-encrypted voice messaging via OAuth 2.1 device-code flow",
+  "type": "module",
+  "dependencies": {
+    "undici": "8.3.0",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@openclaw/plugin-sdk": "workspace:*"
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "setupEntry": "./setup-entry.ts",
+    "channel": {
+      "id": "telbox",
+      "label": "Telbox",
+      "selectionLabel": "Telbox (OAuth 2.1 device flow)",
+      "detailLabel": "Telbox E2E voice",
+      "docsPath": "/channels/telbox",
+      "docsLabel": "telbox",
+      "blurb": "the only end-to-end-encrypted channel in OpenClaw. Voice-first messaging; transcripts arrive as text. Connect via `openclaw config add telbox`.",
+      "systemImage": "lock.shield",
+      "markdownCapable": true,
+      "configuredState": {
+        "env": {
+          "anyOf": [
+            "TELBOX_ACCESS_TOKEN"
+          ]
+        },
+        "specifier": "./configured-state",
+        "exportName": "hasTelboxConfiguredState"
+      }
+    }
+  }
+}
